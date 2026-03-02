@@ -1,0 +1,11 @@
+const express = require('express');
+const router = express.Router();
+const rec = require('../controllers/medicalRecordController');
+const { authMiddleware, roleMiddleware } = require('../middleware/auth');
+const multer = require('multer');
+const upload = multer({ dest: 'uploads/' });
+router.use(authMiddleware);
+router.use(roleMiddleware(['doctor', 'nurse']));
+router.post('/', upload.array('attachments'), rec.create);
+router.get('/history/:employeeId', rec.getHistory);
+module.exports = router;

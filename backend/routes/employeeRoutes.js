@@ -1,0 +1,10 @@
+const express = require('express');
+const router = express.Router();
+const emp = require('../controllers/employeeController');
+const { authMiddleware, roleMiddleware } = require('../middleware/auth');
+router.use(authMiddleware);
+router.get('/', emp.getAll);
+router.get('/:id', emp.getById);
+router.post('/', roleMiddleware(['doctor', 'nurse']), emp.create);
+router.put('/:id', roleMiddleware(['doctor', 'nurse']), emp.update);
+module.exports = router;
