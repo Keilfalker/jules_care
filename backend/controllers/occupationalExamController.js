@@ -7,15 +7,17 @@ exports.createExam = async (req, res) => {
   const t = await sequelize.transaction();
   try {
     const {
-      employeeId, userId, examType, reason, currentIllness, observation,
+      employeeId, examType, reason, currentIllness, observation,
       aptitudeStatus, aptitudeObservation, conclusions, recommendations,
+      habitSleep, habitFood, habitSexual, treatmentObservations,
       medicalHistory, workHistories, riskAnalyses, habits,
       examResults, diagnostics, interconsultas, treatments, restPeriods
     } = req.body;
 
     const exam = await OccupationalExam.create({
-      employeeId, userId, date: new Date(), examType, reason, currentIllness,
-      observation, aptitudeStatus, aptitudeObservation, conclusions, recommendations
+      employeeId, userId: req.user.id, date: new Date(), examType, reason, currentIllness,
+      observation, aptitudeStatus, aptitudeObservation, conclusions, recommendations,
+      habitSleep, habitFood, habitSexual, treatmentObservations
     }, { transaction: t });
 
     if (medicalHistory) await MedicalHistory.create({ ...medicalHistory, occupationalExamId: exam.id }, { transaction: t });

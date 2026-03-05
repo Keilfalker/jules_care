@@ -22,7 +22,7 @@ exports.exportOccupational = async (req, res) => {
     exams.forEach(e => {
       worksheet.addRow({
         date: e.date,
-        name: `\${e.employee.firstName} \${e.employee.lastName}`,
+        name: `${e.employee.firstName} ${e.employee.lastName}`,
         idNum: e.employee.identificationNumber,
         type: e.examType,
         aptitude: e.aptitudeStatus,

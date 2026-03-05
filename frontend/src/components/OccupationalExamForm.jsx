@@ -19,15 +19,16 @@ const OccupationalExamForm = ({ employeeId, onSave }) => {
       { type: 'Estupefacientes', status: false, quantity: '', time: '' },
       { type: 'Actividad física', status: false, quantity: '', time: '' },
       { type: 'Tabaco', status: false, quantity: '', time: '' },
-      { type: 'Café', status: false, quantity: '', time: '' },
-      { type: 'Sueño', status: true, quantity: '', time: '' },
-      { type: 'Alimenticios', status: true, quantity: '', time: '' },
-      { type: 'Sexuales', status: true, quantity: '', time: '' }
+      { type: 'Café', status: false, quantity: '', time: '' }
     ],
+    habitSleep: '',
+    habitFood: '',
+    habitSexual: '',
     examResults: [],
     diagnostics: [{}, {}, {}, {}, {}],
     interconsultas: [{}, {}, {}],
     treatments: [{}, {}, {}, {}, {}],
+    treatmentObservations: '',
     restPeriods: [{}],
     aptitudeStatus: 'Elegible para el cargo',
     aptitudeObservation: '',
@@ -180,6 +181,20 @@ const OccupationalExamForm = ({ employeeId, onSave }) => {
                 ))}
               </tbody>
             </table>
+            <div style={{ marginTop: '10px' }}>
+              <div style={{ marginBottom: '10px' }}>
+                <label style={{ fontWeight: 'bold' }}>Sueño</label>
+                <textarea style={{ width: '100%' }} value={formData.habitSleep} onChange={e => setFormData({...formData, habitSleep: e.target.value})} />
+              </div>
+              <div style={{ marginBottom: '10px' }}>
+                <label style={{ fontWeight: 'bold' }}>Alimenticios</label>
+                <textarea style={{ width: '100%' }} value={formData.habitFood} onChange={e => setFormData({...formData, habitFood: e.target.value})} />
+              </div>
+              <div>
+                <label style={{ fontWeight: 'bold' }}>Sexuales</label>
+                <textarea style={{ width: '100%' }} value={formData.habitSexual} onChange={e => setFormData({...formData, habitSexual: e.target.value})} />
+              </div>
+            </div>
           </div>
         )}
 
@@ -193,7 +208,7 @@ const OccupationalExamForm = ({ employeeId, onSave }) => {
                 {formData.examResults.map((er, idx) => (
                   <tr key={idx}>
                     <td><select value={er.category} onChange={e => { const n = [...formData.examResults]; n[idx].category = e.target.value; setFormData({...formData, examResults: n}); }}>
-                      <option>Físico</option><option>Laboratorio</option><option>Imagen</option><option>Especial</option>
+                      <option>Físico</option><option>Laboratorio</option><option>Imagen</option><option>Especial</option><option>Funcional</option>
                     </select></td>
                     <td><input value={er.systemOrExam} onChange={e => { const n = [...formData.examResults]; n[idx].systemOrExam = e.target.value; setFormData({...formData, examResults: n}); }} /></td>
                     <td><input value={er.result} onChange={e => { const n = [...formData.examResults]; n[idx].result = e.target.value; setFormData({...formData, examResults: n}); }} /></td>
@@ -256,6 +271,10 @@ const OccupationalExamForm = ({ employeeId, onSave }) => {
                 ))}
               </tbody>
             </table>
+            <div style={{ marginTop: '10px' }}>
+              <label style={{ fontWeight: 'bold' }}>Observaciones del Tratamiento</label>
+              <textarea style={{ width: '100%' }} value={formData.treatmentObservations} onChange={e => setFormData({...formData, treatmentObservations: e.target.value})} />
+            </div>
           </div>
         )}
 
@@ -267,8 +286,25 @@ const OccupationalExamForm = ({ employeeId, onSave }) => {
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                   <label>Desde <input type="date" value={rp.from || ''} onChange={e => { const n = [...formData.restPeriods]; n[idx].from = e.target.value; setFormData({...formData, restPeriods: n}); }} /></label>
                   <label>Hasta <input type="date" value={rp.to || ''} onChange={e => { const n = [...formData.restPeriods]; n[idx].to = e.target.value; setFormData({...formData, restPeriods: n}); }} /></label>
-                  <input placeholder="Emitido por" value={rp.issuer || ''} onChange={e => { const n = [...formData.restPeriods]; n[idx].issuer = e.target.value; setFormData({...formData, restPeriods: n}); }} />
-                  <input placeholder="Motivo" value={rp.reason || ''} onChange={e => { const n = [...formData.restPeriods]; n[idx].reason = e.target.value; setFormData({...formData, restPeriods: n}); }} />
+                  <div>
+                    <label>Emitido por</label>
+                    <select value={rp.issuer || ''} style={{ width: '100%' }} onChange={e => { const n = [...formData.restPeriods]; n[idx].issuer = e.target.value; setFormData({...formData, restPeriods: n}); }}>
+                      <option value="">Seleccione...</option>
+                      <option value="IVSS">IVSS</option>
+                      <option value="Médico particular">Médico particular</option>
+                      <option value="Servicio médico">Servicio médico</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label>Motivo</label>
+                    <select value={rp.reason || ''} style={{ width: '100%' }} onChange={e => { const n = [...formData.restPeriods]; n[idx].reason = e.target.value; setFormData({...formData, restPeriods: n}); }}>
+                      <option value="">Seleccione...</option>
+                      <option value="Enfermedad común">Enfermedad común</option>
+                      <option value="Enfermedad profesional">Enfermedad profesional</option>
+                      <option value="Accidente laboral">Accidente laboral</option>
+                      <option value="Accidente común">Accidente común</option>
+                    </select>
+                  </div>
                 </div>
                 <textarea style={{ width: '100%', marginTop: '5px' }} placeholder="Observación" value={rp.observation || ''} onChange={e => { const n = [...formData.restPeriods]; n[idx].observation = e.target.value; setFormData({...formData, restPeriods: n}); }} />
               </div>

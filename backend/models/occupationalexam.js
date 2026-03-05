@@ -27,7 +27,11 @@ module.exports = (sequelize, DataTypes) => {
     aptitudeStatus: DataTypes.STRING,
     aptitudeObservation: DataTypes.TEXT,
     conclusions: DataTypes.TEXT,
-    recommendations: DataTypes.TEXT
+    recommendations: DataTypes.TEXT,
+    habitSleep: DataTypes.TEXT,
+    habitFood: DataTypes.TEXT,
+    habitSexual: DataTypes.TEXT,
+    treatmentObservations: DataTypes.TEXT
   }, {
     sequelize,
     modelName: 'OccupationalExam',

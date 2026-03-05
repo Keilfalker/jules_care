@@ -14,6 +14,10 @@ module.exports = {
       aptitudeObservation: { type: Sequelize.TEXT },
       conclusions: { type: Sequelize.TEXT },
       recommendations: { type: Sequelize.TEXT },
+      habitSleep: { type: Sequelize.TEXT },
+      habitFood: { type: Sequelize.TEXT },
+      habitSexual: { type: Sequelize.TEXT },
+      treatmentObservations: { type: Sequelize.TEXT },
       createdAt: { allowNull: false, type: Sequelize.DATE },
       updatedAt: { allowNull: false, type: Sequelize.DATE }
     });
