@@ -10,7 +10,8 @@ module.exports = (sequelize, DataTypes) => {
      * The `models/index` file will call this method automatically.
      */
     static associate(models) {
-      // define association here
+      MedicalRecord.belongsTo(models.Employee, { foreignKey: 'employeeId', as: 'employee' });
+      MedicalRecord.hasMany(models.Attachment, { foreignKey: 'medicalRecordId', as: 'attachments' });
     }
   }
   MedicalRecord.init({

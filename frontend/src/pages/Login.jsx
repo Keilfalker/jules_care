@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api from '../api';
-const Login = () => {
+const Login = ({ onLogin }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const nav = useNavigate();
@@ -11,6 +11,7 @@ const Login = () => {
       const r = await api.post('/auth/login', { email, password });
       localStorage.setItem('token', r.data.token);
       localStorage.setItem('user', JSON.stringify(r.data.user));
+      if (onLogin) onLogin(r.data.user);
       nav('/dashboard');
     } catch (e) { alert('Error'); }
   };

@@ -6,6 +6,23 @@ const Reports = () => {
     const link = document.createElement('a'); link.href = url; link.setAttribute('download', 'reporte.xlsx');
     document.body.appendChild(link); link.click();
   });
-  return (<div><h1>Reportes</h1><button onClick={download}>Descargar Excel</button></div>);
+  const downloadOcc = () => api.get('/reports/occupational/export', { responseType: 'blob' }).then(r => {
+    const url = window.URL.createObjectURL(new Blob([r.data]));
+    const link = document.createElement('a'); link.href = url; link.setAttribute('download', 'reporte_ocupacional.xlsx');
+    document.body.appendChild(link); link.click();
+  });
+  return (
+    <div>
+      <h1>Reportes</h1>
+      <div className="card">
+        <h3>Consultas Asistenciales</h3>
+        <button onClick={download}>Descargar Excel</button>
+      </div>
+      <div className="card">
+        <h3>Historias Médicas Ocupacionales</h3>
+        <button onClick={downloadOcc}>Descargar Excel</button>
+      </div>
+    </div>
+  );
 };
 export default Reports;
